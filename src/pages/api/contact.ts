@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro'
 
-import { BrevoClient, type SendTransacEmailRequest } from '@getbrevo/brevo'
+import { BrevoClient, type Brevo } from '@getbrevo/brevo'
 
 export const prerender = false
 
@@ -48,7 +48,7 @@ export const POST: APIRoute = async ({ request }) => {
     )
   }
 
-  const _message: SendTransacEmailRequest = {
+  const _message: Brevo.SendTransacEmailRequest = {
     sender: {
       name: 'Carlos Marques Portfolio',
       email: FROM_EMAIL

@@ -9,6 +9,10 @@ import vercel from '@astrojs/vercel'
 // `export const prerender = false` and deploy as Vercel Functions.
 export default defineConfig({
   site: 'https://psycarlo.com',
+  // Astro 7 defaults to 'jsx' whitespace rules, which drop line-break
+  // whitespace between inline elements. Keep the HTML-aware behavior the
+  // markup was written for. Mirrored by astroCompressHTML in .prettierrc.
+  compressHTML: true,
   integrations: [vue()],
   adapter: vercel({
     webAnalytics: {
